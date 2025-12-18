@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - El Hadji Moda Seck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  .avatar {
+  width: min(80vw, 500px);   /* ⬅️ MAXIMUM */
+  height: min(80vw, 500px);  /* ⬅️ MAXIMUM */
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent2), var(--accent1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease;
+  margin: 0 auto;
+}
+
+.avatar:hover {
+  transform: scale(1.06);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+   
+    :root{
+      --bg:#f8f9fb;
+      --card:#ffffff;
+      --text:#222;
+      --accent1:#00bcd4;
+      --accent2:#4caf50;
+      --accent3:#ffb86b;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 10% 10%, rgba(0,188,212,0.06), transparent 10%), radial-gradient(circle at 90% 90%, rgba(76,175,80,0.05), transparent 10%), var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    /* Animated header gradient */
+    .header-wrap{position:relative;overflow:hidden}
+    header {
+      padding: 110px 20px 80px 20px;
+      text-align: center;
+      color: white;
+      position:relative;
+      z-index:1;
+    }
+    .animated-bg{
+      position:absolute;inset:0;z-index:0;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      filter:blur(30px);
+      transform:scale(1.2);
+      animation: moveBG 8s linear infinite alternate;
+    }
+    @keyframes moveBG{from{transform:translateX(-5%) scale(1.2)}to{transform:translateX(5%) scale(1.25)}}
+
+    header h1{font-size:3.3rem;margin:0 0 6px 0;font-weight:800}
+    header p{margin:0;font-weight:600;opacity:0.95}
+
+    nav{display:flex;justify-content:center;gap:18px;padding:18px 20px;margin-top:-40px;position:relative;z-index:2}
+    nav a{display:inline-block;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.95);text-decoration:none;color:var(--text);font-weight:600;box-shadow:0 8px 20px rgba(10,10,10,0.06);transition:all .28s}
+    nav a:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(10,10,10,0.12)}
+
+    main{max-width:1100px;margin:60px auto;padding:0 20px}
+    section{margin:60px 0}
+    h2{text-align:center;color:var(--accent1);font-size:2rem;margin-bottom:18px}
+
+    .grid{display:grid;gap:22px}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+
+    .card{background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 30px rgba(20,20,40,0.06);border-left:6px solid var(--accent3);transform:translateY(0);transition:all .4s}
+    .card:hover{transform:translateY(-10px);box-shadow:0 24px 50px rgba(20,20,40,0.08)}
+
+    /* Animated badges */
+    .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;font-weight:700;margin-right:8px;margin-bottom:8px;transition:transform .3s}
+    .badge:hover{transform:scale(1.1)}
+
+    /* About */
+    .about{display:flex;gap:30px;align-items:center;flex-wrap: wrap;}
+    .avatar{width:240px;height:240px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;color:white;font-size:2.2rem;font-weight:800;box-shadow:0 14px 36px rgba(0,0,0,0.15);transition:0.3s;flex-shrink: 0}
+    .avatar:hover{transform:scale(1.08);box-shadow:0 20px 40px rgba(0,0,0,0.2)}
+
+    /* Projects/Skills */
+    .skill-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+
+    /* Parcourse académique timeline */
+    .timeline{position:relative;padding-left:24px}
+    .timeline:before{content:'';position:absolute;left:6px;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent1),var(--accent2));border-radius:3px}
+    .t-item{position:relative;padding:12px 18px;margin-bottom:22px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.8));border-radius:12px;box-shadow:0 8px 20px rgba(10,10,20,0.04);transition:transform .4s}
+    .t-item:hover{transform:translateY(-6px)}
+    .t-item:before{content:'';position:absolute;left:-20px;top:18px;width:14px;height:14px;border-radius:50%;background:white;border:4px solid var(--accent1)}
+    .t-item h4{margin:0 0 6px 0}
+    .t-item p{margin:0;opacity:0.85}
+
+    /* Contact */
+    .contact-list{display:flex;flex-direction:column;gap:8px;align-items:center}
+    .btn{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,0.12);transition:transform .22s}
+    .btn:hover{transform:translateY(-6px)}
+
+    footer{text-align:center;padding:36px;margin-top:40px;color:white;background:linear-gradient(135deg,var(--accent2),var(--accent1));border-radius:12px}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:800px){
+      header{padding:80px 16px 56px}
+      .about{flex-direction:column;text-align:center}
+      .cols-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div class="header-wrap">
+    <div class="animated-bg"></div>
+    <header>
+      <h1>El Hadji Moda Seck</h1>
+      <p>Étudiant en BUT Réseaux & Télécommunications — Portfolio de présentation</p>
+      <div style="margin-top:18px">
+        <a href="#projects" class="btn">Voir mes projets</a>
+        <a href="#contact" class="btn" style="margin-left:12px;background:linear-gradient(90deg,var(--accent3),var(--accent1))">Me contacter</a>
+      </div>
+    </header>
+  </div>
+
+  <nav>
+    <a href="#about">Présentation</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+
+    <section id="about" class="reveal">
+      <h2>A propos de moi</h2>
+      <div class="about">
+        <div class="avatar">
+  <img src="IMG_6510.JPG" alt="Photo de El Hadji Moda Seck">
+</div>
+
+        <div>
+          <p>Je m'appelle <strong>El Hadji Moda Seck</strong>, étudiant en <em>BUT Réseaux & Télécommunications</em>. Je m'intéresse particulièrement à la téléphonie IP, l'administration système sous Linux et la gestion de réseaux. Mon objectif est d'acquérir des compétences solides pour participer à la conception et à l'exploitation d'infrastructures réseau professionnelles.</p>
+          <p style="margin-top:12px">Ce portfolio a été réalisé à l'issue du premier semestre de la 1ère année du BUT. Il rassemble mes projets, mes compétences techniques et mon parcours académique. Il a été conçu pour permettre à mes enseignants d'évaluer ma progression et à d'éventuels recruteurs de comprendre mes compétences techniques.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcours" class="reveal">
+      <h2>Parcours académique</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <h4>2025 — BUT Réseaux & Télécommunications (IUT de Béziers)</h4>
+          <p>Étudiant en première année de BUT Réseaux & Télécommunications à l’IUT de Béziers.La formation est orientée vers la pratique et couvre les domaines des réseaux informatiques, des télécommunications, de l’administration système, de la cybersécurité et de la programmation.J’y réalise des travaux pratiques, des SAÉ et des projets techniques me permettant de développer des compétences concrètes en configuration réseau, analyse de câblage, téléphonie IP, Linux et outils professionnels.<p>
+        </div>
+        <div class="t-item">
+          <h4>2024/2025 — ESP Dakar</h4>
+          <p>Année 2024/2025 suivie à l'École Supérieure Polytechnique (ESP) de Dakar : travaux pratiques et projets en télécommunications et réseaux.</p>
+        </div>
+        <div class="t-item">
+          <h4>2024 — Baccalauréat scientifique (Lycée Seydina Limamoulaye, Sénégal)</h4>
+          <p>Obtention du baccalauréat scientifique, mention assez bien. Base théorique en mathématiques et sciences utiles pour les études en réseaux.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Compétences</h2>
+      <div class="skill-list">
+        <div class="card">
+          <div class="badge">Réseau</div>
+          <h3>Configuration & interconnexion</h3>
+          <p>VLAN, routage de base, schémas d'interconnexion entre serveurs Asterisk et réseaux locaux. Je maîtrise également les bases essentielles des réseaux : adressage IP, subnetting, routage statique, DHCP, NAT. J'ai réalisé plusieurs dépannages et scénarios complets avec Cisco Packet Tracer.</p>
+          <span class="badge">Cisco Packet Tracer</span>
+          <span class="badge">Adressage IP</span>
+          <span class="badge">Subnetting</span>
+          <span class="badge">Routage</span>
+          <span class="badge">VLAN</span>
+          <span class="badge">Dépannage</span>
+        </div>
+
+        <div class="card">
+          <div class="badge">Linux</div>
+          <h3>Administration système</h3>
+          <p>Gestion des utilisateurs, permissions, scripts et services réseau (SSH, DHCP, DNS).</p>
+        </div>
+
+        <div class="card">
+          <div class="badge">Téléphonie</div>
+          <h3>Asterisk & SIP</h3>
+          <p>Configuration de <code>pjsip.conf</code>, gestion d'extensions, interconnexion de serveurs, tests d'appel.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge">Projet</div>
+          <h3>Gestion de projet</h3>
+          <p>Planification, répartition des tâches en groupe, rédaction de rapport détaillé.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge">Électronique</div>
+          <h3>Montages & câblage</h3>
+          <p>Réalisation et étude de montages électroniques avec dipôles, tests de câbles et mesures en laboratoire.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge">Programmation</div>
+          <h3>Langages</h3>
+          <p>Notions et projets en C, Python et HTML ; réalisation de scripts et petits programmes pour automatisation et traitement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projets</h2>
+      <div class="project-list">
+        <div class="card">
+          <h3>Téléphonie IP pour l'ESP (Asterisk)</h3>
+          <p><strong>Contexte :</strong> Projet de groupe visant à déployer un système de téléphonie IP pour trois départements.</p>
+          <p><strong>Mon rôle :</strong> Responsable du département Électrique (extensions 1500-1509). Configuration <code>pjsip.conf</code>, création d'utilisateurs SIP et tests d'interconnexion.</p>
+          <p><strong>Résultats :</strong> Interconnexion fonctionnelle entre départements, appels internes tests réussis, documentation fournie.</p>
+        </div>
+
+        <div class="card">
+          <h3>TP Linux — Gestion des fichiers</h3>
+          <p><strong>Contexte :</strong> Travaux pratiques pour maîtriser les commandes Linux relatives aux fichiers et permissions.</p>
+          <p><strong>Mon rôle :</strong> Réalisation des scripts et commandes, organisation d'un arborescence de test et vérification des droits.</p>
+          <p><strong>Résultats :</strong> Maîtrise pratique des commandes de base et production d'un rapport pédagogique.</p>
+        </div>
+
+        <div class="card">
+          <h3>Mini-projet personnel — Automatisation</h3>
+          <p>Script d'automatisation pour sauvegarde et synchronisation de fichiers (exemple), utilisé pour mes TP et sauvegardes personnelles.</p>
+        </div>
+
+        <div class="card">
+          <h3>SAÉ : Sensibilisation à l'hygiène informatique et à la cybersécurité</h3>
+          <span class="badge">Vidéo</span>
+          <span class="badge">Cybersécurité</span>
+          <span class="badge">Hygiène</span>
+          <p>Réalisation d'une vidéo de sensibilisation portant sur les virus informatiques : modes d'infection, propagation et prévention.</p>
+        </div>
+
+        <div class="card">
+          <h3>Podcast Cryptojacking</h3>
+          <span class="badge">Podcast</span>
+          <span class="badge">Cybersécurité</span>
+          <span class="badge">Cryptomonnaie</span>
+          <p>Co-création d'un podcast avec Moustapha Gueye expliquant le cryptojacking, ses enjeux et ses impacts.</p>
+        </div>
+
+        <div class="card">
+          <h3>SAÉ (en binôme avec Evan) — Étude de câbles & rapports</h3>
+          <span class="badge">SAÉ</span>
+          <span class="badge">Tests</span>
+          <p><strong>Contexte :</strong> Étude comparative de deux types de câbles fournis et réalisation de tests en laboratoire.</p>
+          <p><strong>Livrables pour le client :</strong> rapports de test (avec unités conformes), conclusion sur la conformité du câblage du gîte, et recommandations.</p>
+          <p><strong>Livrables pour l'entreprise :</strong> rapport technique détaillé comprenant un tutoriel Fluke, un glossaire technique illustré par l'analyse du rapport du premier câble, et les mesures labo avec liens vers le rapport de test.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="livrables" class="reveal">
+  <h2>Rapports & Livrables</h2>
+
+  <div class="project-list">
+
+    <div class="card">
+      <h3>SAÉ — Étude de câblage & conformité</h3>
+      
+      <p>
+        SAÉ réalisée en binôme consistant à étudier deux types de câbles,
+        effectuer des mesures en laboratoire et analyser la conformité
+        du câblage d’un gîte.
+      </p>
+      <p><strong>Livrables client :</strong> rapports de test, conclusion sur la conformité et recommandations.</p>
+      <p><strong>Livrables entreprise :</strong> tutoriel Fluke, glossaire technique illustré, analyse des mesures laboratoire.</p>
+
+      <a href="Rapport Client seck-evan.pdf" class="btn" target="_blank">
+        Rapport client (PDF)
+      </a>
+      <a href="Rapport entreprise.pdf" class="btn" target="_blank">
+        Rapport entreprise (PDF)
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>SAÉ — Sensibilisation à l’hygiène informatique</h3>
+      
+      <p>
+        Réalisation d’une vidéo de sensibilisation sur les virus informatiques :
+        modes d’infection, propagation et bonnes pratiques.
+      </p>
+      <a href="Cybersecurity-Awareness.pdf" class="btn" target="_blank">
+        Dossier de la SAÉ
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Podcast — Cryptojacking</h3>
+      
+      <p>
+        Podcast réalisé avec Moustapha Gueye expliquant le cryptojacking,
+        ses impacts et les moyens de protection.
+      </p>
+      <a href="podcast.pdf" class="btn" target="_blank">
+        Fiche projet
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Projet Téléphonie IP — Asterisk</h3>
+      
+      <p>
+        Projet réalisé en 2024/2025 à l’ESP de Dakar visant à mettre en place
+        et interconnecter plusieurs départements via Asterisk.
+      </p>
+      <a href="Rapport de Projet asterisk.pdf" class="btn" target="_blank">
+        Rapport du projet
+      </a>
+    </div>
+
+    <p class="note">
+      Les rapports présentés sont des versions pédagogiques.
+      Certaines données ont été anonymisées.
+    </p>
+
+  </div>
+</section>
+
+   <section id="certifications" class="reveal">
+  <h2>Certifications</h2>
+  <div class="skill-list">
+    <div class="card">
+      <h3>ANSSI</h3>
+      <img src="anssi.png" alt="Certificat ANSSI" style="width:100%;border-radius:12px;margin-top:8px">
+      <p>Certification en sécurité des systèmes d'information délivrée par l'ANSSI.</p>
+      <span class="badge">Sécurité</span>
+    </div>
+    <div class="card">
+      <h3>Huawei</h3>
+      <img src="huawei.png" alt="Certificat Huawei" style="width:100%;border-radius:12px;margin-top:8px">
+      <p>Certification Huawei en réseaux et télécommunications.</p>
+      <span class="badge">Réseaux</span>
+    </div>
+  </div>
+</section>
+
+ <section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <div class="contact-list">
+    <p>Email : <a href="mailto:moda2005seck@gmail.com">moda2005seck@gmail.com</a></p>
+    <p>LinkedIn : <a href="https://www.linkedin.com/in/el-hadji-moda-seck-95220a383" target="_blank">Mon profil LinkedIn</a></p>
+    <p>GitHub : <a href="https://github.com/c8wfnfwnwp-sys" target="_blank">Mon GitHub</a></p>
+    <div style="margin-top:12px">
+      <a class="btn" href="#" download> Télécharger mon CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    © 2025 • El Hadji Moda Seck — Portfolio
+  </footer>
+
+  <script>
+    // Intersection Observer pour révélation dynamique
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    },{threshold:0.12});
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+
+  
+</body>
+</html>
